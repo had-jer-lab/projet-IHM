@@ -1,0 +1,19 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# تثبيت المكتبات المطلوبة
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# نسخ ملفات المشروع
+COPY . .
+
+# تهيئة قاعدة البيانات
+RUN python init_db.py
+
+# فتح المنفذ
+EXPOSE 5000
+
+# تشغيل التطبيق
+CMD ["python", "app.py"]

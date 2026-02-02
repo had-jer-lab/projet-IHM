@@ -1,0 +1,28 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+# Installer les dépendances système
+RUN apt-get update && apt-get install -y \
+    gcc \
+    postgresql-client \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copier et installer les requirements
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copier les fichiers du projet
+COPY . .
+
+# Créer le dossier uploads avec permissions
+RUN mkdir -p static/uploads && chmod 755 static/uploads
+
+# Initialiser la base de données
+RUN python init_db.py
+
+# Exposer le port
+EXPOSE 5000
+
+# Démarrer l'application
+CMD ["python", "app.py"]

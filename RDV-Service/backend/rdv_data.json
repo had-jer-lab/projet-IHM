@@ -1,0 +1,42 @@
+[
+  {
+    "id": 1,
+    "heure": "09:00",
+    "patient": "Ahmed Benali",
+    "patient_id": "P001",
+    "medecin": "Benali",
+    "medecin_id": 1,
+    "motif": "Consultation générale",
+    "statut": "Confirmé"
+  },
+  {
+    "id": 2,
+    "heure": "10:30",
+    "patient": "Fatima Meziane",
+    "patient_id": "P002",
+    "medecin": "Meziane",
+    "medecin_id": 2,
+    "motif": "Contrôle pédiatrique",
+    "statut": "EN ATTENTE"
+  },
+  {
+    "id": 3,
+    "heure": "14:00",
+    "patient": "Mohamed Larbi",
+    "patient_id": "P003",
+    "medecin": "Larbi",
+    "medecin_id": 3,
+    "motif": "Consultation cardiologie",
+    "statut": "Confirmé"
+  },
+  {
+    "id": 4,
+    "heure": "15:30",
+    "patient": "Leila Boukhalfa",
+    "patient_id": "P004",
+    "medecin": "Benali",
+    "medecin_id": 1,
+    "motif": "Visite de suivi",
+    "statut": "Confirmé"
+  }
+]

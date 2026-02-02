@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "Dr. Benali",
+    "speciality": "Médecine Générale",
+    "status": "Disponible",
+    "patients": 45
+  },
+  {
+    "id": 2,
+    "name": "Dr. Meziane",
+    "speciality": "Pédiatrie",
+    "status": "En Consultation",
+    "patients": 38
+  },
+  {
+    "id": 3,
+    "name": "Dr. Dich moh",
+    "speciality": "Cardiologue",
+    "status": "Disponible",
+    "patients": 0
+  },
+  {
+    "id": 4,
+    "name": "Dr. Dich moh",
+    "speciality": "Cardiologue",
+    "status": "Disponible",
+    "patients": 0
+  },
+  {
+    "id": 5,
+    "name": "Dr. imane safi",
+    "speciality": "Médecin",
+    "status": "Disponible",
+    "patients": 0
+  }
+]

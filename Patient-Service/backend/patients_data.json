@@ -1,0 +1,54 @@
+[
+  {
+    "id": "P001",
+    "nom": "Benali",
+    "prenom": "Ahmed",
+    "date_naissance": "1990-05-15",
+    "sexe": "M",
+    "telephone": "+213661234567",
+    "email": "ahmed.benali@email.com",
+    "adresse": "123 Rue de Alger, Alger",
+    "groupe_sanguin": "O+",
+    "allergies": "Pénicilline",
+    "maladies": "Diabète"
+  },
+  {
+    "id": "P002",
+    "nom": "Meziane",
+    "prenom": "Fatima",
+    "date_naissance": "1995-08-20",
+    "sexe": "F",
+    "telephone": "+213661234568",
+    "email": "fatima.meziane@email.com",
+    "adresse": "456 Rue de Oran, Oran",
+    "groupe_sanguin": "A+",
+    "allergies": "Sulfonamides",
+    "maladies": "Asthme"
+  },
+  {
+    "id": "P003",
+    "nom": "Larbi",
+    "prenom": "Mohamed",
+    "date_naissance": "1988-03-10",
+    "sexe": "M",
+    "telephone": "+213661234569",
+    "email": "mohamed.larbi@email.com",
+    "adresse": "789 Rue de Constantine, Constantine",
+    "groupe_sanguin": "B+",
+    "allergies": "Iode",
+    "maladies": "Hypertension"
+  },
+  {
+    "id": "P004",
+    "nom": "Boukhalfa",
+    "prenom": "Leila",
+    "date_naissance": "1992-11-25",
+    "sexe": "F",
+    "telephone": "+213661234570",
+    "email": "leila.boukhalfa@email.com",
+    "adresse": "321 Rue de Annaba, Annaba",
+    "groupe_sanguin": "AB-",
+    "allergies": "Aspirine",
+    "maladies": "Aucune"
+  }
+]

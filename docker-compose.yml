@@ -1,0 +1,180 @@
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: clinic_db
+    environment:
+      POSTGRES_USER: clinic_user
+      POSTGRES_PASSWORD: clinic_pass123
+      POSTGRES_DB: clinic_database
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - clinic_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U clinic_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Auth Service (Python only)
+  auth-service:
+    build:
+      context: ./Auth-Service
+      dockerfile: dockerfile
+    container_name: auth_service
+    ports:
+      - "5001:5000"
+    environment:
+      - DATABASE_URL=postgresql://clinic_user:clinic_pass123@postgres:5432/clinic_database
+      - FLASK_ENV=development
+      - USE_DOCKER=true
+    volumes:
+      - auth_data:/app/instance
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - clinic_network
+    restart: unless-stopped
+
+  # Doctors Service - Backend
+  doctors-backend:
+    build:
+      context: ./Doctors-Service/backend
+      dockerfile: Dockerfile
+    container_name: doctors_backend
+    ports:
+      - "5002:5000"
+    environment:
+      - DATABASE_URL=postgresql://clinic_user:clinic_pass123@postgres:5432/clinic_database
+      - FLASK_ENV=development
+      - USE_DOCKER=true
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - clinic_network
+    restart: unless-stopped
+
+  # Doctors Service - Frontend
+  doctors-frontend:
+    build:
+      context: ./Doctors-Service/frontend
+      dockerfile: Dockerfile
+    container_name: doctors_frontend
+    ports:
+      - "3001:80"
+    environment:
+      - VITE_API_URL=http://localhost:5002
+    depends_on:
+      - doctors-backend
+    networks:
+      - clinic_network
+    restart: unless-stopped
+
+  # Patient Service - Backend
+  patient-backend:
+    build:
+      context: ./Patient-Service/backend
+      dockerfile: dockerfile
+    container_name: patient_backend
+    ports:
+      - "5003:5000"
+    environment:
+      - DATABASE_URL=postgresql://clinic_user:clinic_pass123@postgres:5432/clinic_database
+      - FLASK_ENV=development
+      - USE_DOCKER=true
+      - RDV_API_URL=http://rdv-backend:5000
+      - DOCTORS_API_URL=http://doctors-backend:5000
+      - RDV_SERVICE_URL=http://localhost:3003
+    volumes:
+      - patient_data:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - clinic_network
+    restart: unless-stopped
+
+  # Patient Service - Frontend
+  patient-frontend:
+    build:
+      context: ./Patient-Service/frontend
+      dockerfile: Dockerfile
+    container_name: patient_frontend
+    ports:
+      - "3002:80"
+    environment:
+      - VITE_API_URL=http://localhost:5003
+    depends_on:
+      - patient-backend
+    networks:
+      - clinic_network
+    restart: unless-stopped
+
+  # RDV Service - Backend
+  rdv-backend:
+    build:
+      context: ./RDV-Service/backend
+      dockerfile: Dockerfile
+    container_name: rdv_backend
+    ports:
+      - "5004:5000"
+    environment:
+      - DATABASE_URL=postgresql://clinic_user:clinic_pass123@postgres:5432/clinic_database
+      - FLASK_ENV=development
+      - USE_DOCKER=true
+    volumes:
+      - rdv_data:/app
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - clinic_network
+    restart: unless-stopped
+
+  # RDV Service - Frontend
+  rdv-frontend:
+    build:
+      context: ./RDV-Service/frontend
+      dockerfile: dockerfile
+    container_name: rdv_frontend
+    ports:
+      - "3003:80"
+    environment:
+      - VITE_API_URL=http://localhost:5004
+    depends_on:
+      - rdv-backend
+    networks:
+      - clinic_network
+    restart: unless-stopped
+
+  # Nginx API Gateway
+  nginx:
+    image: nginx:alpine
+    container_name: nginx_gateway
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - auth-service
+      - doctors-backend
+      - patient-backend
+      - rdv-backend
+    networks:
+      - clinic_network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  auth_data:
+  patient_data:
+  rdv_data:
+
+networks:
+  clinic_network:
+    driver: bridge
